@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halvo — Smart Home Control</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-icon">H</span><div><b>Halvo</b><small>Latch House</small></div><button id="collapse">‹</button></div>
+  <div class="nav-label">HOME</div>
+  <button class="nav active" data-page="overview"><span>▦</span> Overview</button>
+  <button class="nav" data-page="rooms"><span>⌂</span> Rooms <i>›</i></button>
+  <div class="subnav"><button data-room="Living room">Living room</button><button data-room="Kitchen">Kitchen</button><button data-room="Media room">Media room</button><button data-room="Studio">Studio</button><button data-room="Garden lounge">Garden lounge</button></div>
+  <button class="nav" data-page="devices"><span>◉</span> Devices <em>1</em><i>›</i></button>
+  <div class="nav-label">CONTROL</div>
+  <button class="nav" data-page="climate"><span>♨</span> Climate <i>›</i></button>
+  <div class="subnav"><button data-climate="Thermostat">Thermostat</button><button data-climate="Heating plan">Heating plan</button><button data-climate="Air quality">Air quality</button></div>
+  <button class="nav" data-page="energy"><span>ϟ</span> Energy <i>›</i></button>
+  <button class="nav" data-page="security"><span>◈</span> Security <i>›</i></button>
+  <button class="nav" data-page="automations"><span>✣</span> Automations <i>›</i></button>
+  <button class="nav" data-page="music"><span>♫</span> Music <i>›</i></button>
+  <div class="nav-label">HOUSEHOLD</div>
+  <button class="nav" data-page="family"><span>♧</span> Family</button>
+  <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+  <div class="side-bottom"><span class="live-dot"></span><div><b id="sideTemp">21° indoors</b><small>Heating by plan · 9.5° outside</small></div><span class="wifi">⌁</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb"><span class="mobile-brand">H</span><b id="crumb">Overview</b><small>Wednesday 4 November · 19:42</small></div><div class="top-tools"><label class="search">⌕ <input id="search" placeholder="Search devices, rooms..."><kbd>⌘K</kbd></label><button class="icon-btn" id="theme">☼</button><button class="icon-btn notification" id="notifications">♧<i></i></button><button class="new-btn" id="newBtn">＋ New</button><button class="avatar" id="profile">AL<span></span></button></div></header>
+<section class="view active" id="overview">
+  <div class="welcome-row"><div><div class="eyebrow">LATCH HOUSE · WEDNESDAY EVENING</div><h1>Good evening, Amara</h1><div class="status-line"><span>♙ 2 of 3 home</span><span>◉ 9 devices on</span><span>ϟ 148 kW now</span><span class="locked">✓ Every door locked</span></div><p class="welcome-note">Heating holds 21.5° until 22:30, then eases to 17° for the night. The dishwasher finishes at 20:20, and the roof covered 74% of today.</p></div><div class="people"><span>AL</span><span>TO</span></div></div>
+  <div class="overview-grid">
+   <div class="left-overview">
+    <div class="section-head"><b>Scenes</b><button class="text-btn" id="allScenes">All scenes ↗</button></div>
+    <div class="scenes">
+      <button class="scene" data-scene="Slow morning"><span class="scene-icon amber">☼</span><span><b>Slow morning</b><small>Warm lights, gentle music, air 60%.</small></span></button>
+      <button class="scene" data-scene="Deep focus"><span class="scene-icon blue">◉</span><span><b>Deep focus</b><small>Desk lamp cool, prefer quiet speakers.</small></span></button>
+      <button class="scene" data-scene="Film night"><span class="scene-icon green">▣</span><span><b>Film night</b><small>Screen and surround on, cover blinds.</small></span></button>
+      <button class="scene" data-scene="Dinner party"><span class="scene-icon coral">♨</span><span><b>Dinner party</b><small>Dining 70%, living colour on, lamps low.</small></span></button>
+      <button class="scene" data-scene="Away"><span class="scene-icon gray">⌂</span><span><b>Away</b><small>Everything off, every door locked.</small></span></button>
+      <button class="scene" data-scene="Lights out"><span class="scene-icon gray">☾</span><span><b>Lights out</b><small>All lights off, heating to sleep mode.</small></span></button>
+    </div>
+    <div class="metrics">
+      <article class="metric"><div><small>ϟ Drawing now</small><span class="metric-value">1,420 <small>W</small></span><em class="live">● live</em></div><div class="spark amber-spark"></div></article>
+      <article class="metric"><div><small>♨ Used today</small><span class="metric-value">15.1 <small>kWh</small></span><em class="negative">↗ 2.8% vs yesterday</em></div><div class="spark blue-spark"></div></article>
+      <article class="metric"><div><small>☼ Solar today</small><span class="metric-value">11.3 <small>kWh</small></span><em>Battery 64%</em></div><div class="spark green-spark"></div></article>
+      <article class="metric"><div><small>◌ Humidity</small><span class="metric-value">44 <small>%</small></span><em>Comfort band 40–55%</em></div><div class="spark teal-spark"></div></article>
+    </div>
+    <div class="section-head rooms-head"><div><b>Rooms</b><small>Five rooms, two floors</small></div><button class="text-btn" data-page="rooms">All rooms ↗</button></div>
+    <div class="room-strip">
+      <button class="room-tile" data-room="Living room"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&q=80" alt="Living room"><b>Living room</b><small>21° · 2 lights on</small></button>
+      <button class="room-tile" data-room="Kitchen"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80" alt="Kitchen"><b>Kitchen</b><small>22.5° · 1 device</small></button>
+      <button class="room-tile" data-room="Media room"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80" alt="Media room"><b>Media room</b><small>20.5° · Quiet</small></button>
+      <button class="room-tile" data-room="Studio"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500&q=80" alt="Studio"><b>Studio</b><small>20° · 1 light on</small></button>
+      <button class="room-tile" data-room="Garden lounge"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=500&q=80" alt="Garden lounge"><b>Garden lounge</b><small>20° · 1 device</small></button>
+    </div>
+   </div>
+   <aside class="climate-card"><div class="card-top"><div><b>Climate</b><small>Whole house · outside 9.5°</small></div><button class="outline-btn" data-page="climate">Plan</button></div>
+    <div class="thermo"><div class="thermo-arc"><div class="arc-ticks"></div><div class="thermo-center"><small id="heatState">◉ HEATING</small><strong id="homeTemp">18°</strong><span>indoors 21° · warming</span></div></div><div class="thermo-controls"><button id="homeMinus">−</button><button id="homePlus">＋</button></div></div>
+    <div class="mode-row"><button class="selected" data-mode="Heat">◉ Heat</button><button data-mode="Eco">♧ Eco</button><button data-mode="Cool">❄ Cool</button><button data-mode="Auto">◌ Auto</button></div>
+    <div class="climate-foot"><span>21°<small>Indoor</small></span><span>9.5°<small>Outside</small></span><span>~26 min<small>To set point</small></span></div>
+   </aside>
+  </div>
+</section>
+<section class="view" id="rooms">
+ <div class="page-title"><div><small>YOUR HOME</small><h1 id="roomTitle">Living room</h1><p>Ground floor · 2 of 2 lights on · 8 devices drawing 55 W</p></div><div class="switch-pair"><button id="allOff">◌ All off</button><button class="on" id="allOn">◉ All on</button></div></div>
+ <div class="room-tabs" id="roomTabs"><button class="active" data-room="Living room">Living room</button><button data-room="Kitchen">Kitchen</button><button data-room="Media room">Media room</button><button data-room="Studio">Studio</button><button data-room="Garden lounge">Garden lounge</button></div>
+ <div class="room-layout"><div class="room-main">
+  <div class="room-photo" id="roomPhoto"><div class="photo-badge">● Amara is in here</div><div class="photo-info"><span>21° <small>Temperature</small></span><span>46% <small>Humidity</small></span></div></div>
+  <div class="panel lights-panel"><div class="panel-heading"><div><b>Lights</b><small>2 on · drag to dim, pick a colour</small></div><label class="toggle"><input type="checkbox" id="lightsToggle" checked><span></span></label></div>
+   <div class="device-row"><span class="device-icon">☼</span><div class="device-info"><b>Arc floor lamp</b><small>2700 K · 9 W</small><div class="color-options"><button class="chosen" data-color="Warm">Warm</button><button data-color="Soft">Soft</button><button data-color="Day">Day</button></div></div><input type="range" id="brightness" min="0" max="100" value="72"><b id="brightnessValue">72%</b><label class="toggle"><input type="checkbox" checked><span></span></label></div>
+   <div class="device-row"><span class="device-icon">◉</span><div class="device-info"><b>Ceiling spots</b><small>3000 K · 6 W</small></div><input type="range" min="0" max="100" value="48"><b>48%</b><label class="toggle"><input type="checkbox" checked><span></span></label></div>
+  </div>
+ </div>
+ <aside class="room-side"><div class="panel"><div class="panel-heading"><div><b>Climate</b><small>House set to 21.5° heat</small></div><button class="outline-btn" data-page="climate">Thermostat</button></div><div class="room-stats"><div><span>Humidity</span><b>46%</b><i style="--w:65%"></i></div><div><span>CO₂</span><b>612</b><i style="--w:48%"></i></div><div><span>PM2.5</span><b>6</b><i style="--w:16%"></i></div></div><p class="comfort"><span>● Fresh</span> Comfort band 40–55% · CO₂ under 800 ppm</p></div>
+ <div class="panel energy-today"><div class="panel-heading"><div><b>Energy today</b><small>Third of five rooms</small></div><a>Usage</a></div><div class="energy-number"><strong>14%</strong><span>0.42 kWh<small>of 3.0 kWh used today</small></span></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+ </aside></div>
+</section>
+<section class="view" id="climate">
+ <div class="page-title"><div><small>CONTROL</small><h1>Climate</h1><p>Holding 21.5° · 21° indoors, 9.5° outside.</p></div><div class="switch-pair"><button id="climateOff">◌ Off</button><button class="on" id="climateOn">◉ On</button></div></div>
+ <div class="tabs"><button class="active" data-climate-tab="Thermostat">Thermostat</button><button data-climate-tab="Heating plan">Heating plan</button><button data-climate-tab="Air quality">Air quality</button></div>
+ <div class="climate-layout" id="climateContent">
+  <div class="panel whole-house"><div class="panel-heading"><div><b>Whole house</b><small>Latch House · 5 rooms on one thermostat</small></div><label class="toggle"><input type="checkbox" id="climatePower" checked><span></span></label></div>
+   <div class="thermostat-work"><div class="big-dial"><div class="dial"><div class="dial-inner"><small id="dialMode">◉ HEATING</small><strong id="targetTemp">21.5°</strong><span>indoors 21° · warming</span></div></div><div class="dial-buttons"><button id="tempDown">−</button><button id="tempUp">＋</button></div></div>
+   <div class="climate-settings"><small>Mode</small><div class="choice-row" id="modes"><button class="selected" data-mode="Heat">◉ Heat</button><button data-mode="Eco">♧ Eco</button><button data-mode="Cool">❄ Cool</button><button data-mode="Auto">◌ Auto</button></div><small>Fan</small><div class="choice-row" id="fans"><button>Auto</button><button>Low</button><button class="selected">Mid</button><button>High</button></div><div class="away-card"><span>◈</span><div><b>Away</b><small>Hold until when the house is empty</small></div><label class="toggle"><input type="checkbox"><span></span></label></div><div class="climate-readings"><div><small>Indoors</small><b>21°</b></div><div><small>Humidity</small><b>46%</b></div><div><small>Outside</small><b>9.5°</b></div><div><small>Set point</small><b>~26 min</b></div></div></div></div>
+  </div>
+  <div class="panel room-setpoints"><div class="panel-heading"><div><b>Rooms</b><small>Each room against the set point of 21.5°</small></div><button class="text-btn">Set point</button></div><div id="roomTemps"></div><div class="room-legend"><span>18°</span><span>21°</span><span>24°</span></div></div>
+ </div>
+</section>
+<section class="view" id="devices"><div class="page-title"><div><small>YOUR HOME</small><h1>Devices</h1><p>9 devices connected · 1 needs attention</p></div><button class="new-btn" id="addDevice">＋ Add device</button></div><div class="device-grid" id="deviceGrid"></div></section>
+<section class="view" id="energy"><div class="page-title"><div><small>CONTROL</small><h1>Energy</h1><p>Live household consumption and solar generation</p></div><select><option>Today</option><option>This week</option><option>This month</option></select></div><div class="energy-cards"><div class="panel"><small>Drawing now</small><b>1.42 kW</b><em class="live">● Live</em></div><div class="panel"><small>Used today</small><b>15.1 kWh</b><em>+2.8% vs yesterday</em></div><div class="panel"><small>Solar today</small><b>11.3 kWh</b><em>Battery 64%</em></div><div class="panel"><small>Grid import</small><b>3.8 kWh</b><em>26% of usage</em></div></div><div class="panel chart-panel"><div class="panel-heading"><div><b>Energy flow</b><small>Hourly usage and solar generation</small></div></div><div class="chart-bars" id="energyChart"></div></div></section>
+<section class="view" id="security"><div class="page-title"><div><small>CONTROL</small><h1>Security</h1><p>All entry points are secured.</p></div><span class="secure">✓ Home secure</span></div><div class="device-grid"><div class="panel device-tile"><b>Front door</b><small>Locked · Main entrance</small><button class="on lock-btn">🔒 Locked</button></div><div class="panel device-tile"><b>Back door</b><small>Locked · Garden</small><button class="on lock-btn">🔒 Locked</button></div><div class="panel device-tile"><b>Garage</b><small>Closed · Driveway</small><button class="on lock-btn">▣ Closed</button></div><div class="panel device-tile"><b>Motion sensors</b><small>All clear · 4 sensors</small><button class="on">● Armed</button></div></div></section>
+<section class="view" id="automations"><div class="page-title"><div><small>CONTROL</small><h1>Automations</h1><p>Small routines that make home feel effortless.</p></div><button class="new-btn" id="addAutomation">＋ New automation</button></div><div class="automation-list"><div class="panel"><b>Goodnight routine</b><small>At 22:30 · Dim lights, set heat to 17°, lock doors</small><label class="toggle"><input type="checkbox" checked><span></span></label></div><div class="panel"><b>Welcome home</b><small>When someone arrives · Hall lights and comfort temperature</small><label class="toggle"><input type="checkbox" checked><span></span></label></div><div class="panel"><b>Solar surplus</b><small>When generation exceeds usage · Start dishwasher</small><label class="toggle"><input type="checkbox"><span></span></label></div></div></section>
+<section class="view" id="music"><div class="page-title"><div><small>CONTROL</small><h1>Music</h1><p>Sound in every room.</p></div></div><div class="panel music-panel"><div class="album">♫</div><div><small>NOW PLAYING</small><h2>Soft focus</h2><p>Ambient house · Halvo Radio</p><button id="playMusic">Ⅱ Pause</button></div><input type="range" min="0" max="100" value="34"></div></section>
+<section class="view" id="family"><div class="page-title"><div><small>HOUSEHOLD</small><h1>Family</h1><p>People and access to Latch House.</p></div><button class="new-btn" id="invite">＋ Invite</button></div><div class="family-list"><div class="panel"><span class="avatar">AL</span><b>Amara Lewis</b><small>Home owner · At home</small></div><div class="panel"><span class="avatar">TO</span><b>Theo Okafor</b><small>Family · At home</small></div><div class="panel"><span class="avatar">JM</span><b>Jamie Morgan</b><small>Guest · Away</small></div></div></section>
+<section class="view" id="settings"><div class="page-title"><div><small>HOUSEHOLD</small><h1>Settings</h1><p>Manage your home and preferences.</p></div></div><div class="panel settings-panel"><label>Home name<input value="Latch House"></label><label>Temperature unit<select><option>Celsius (°C)</option><option>Fahrenheit (°F)</option></select></label><label>Notifications<select><option>Important alerts only</option><option>All activity</option><option>Off</option></select></label><button class="new-btn" id="saveSettings">Save settings</button></div></section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script></body></html>
